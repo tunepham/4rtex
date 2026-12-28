@@ -63,8 +63,8 @@ const staticFactsManifest = `<?xml version="1.0" encoding="utf-8"?>
   <application android:taskAffinity="" android:fullBackupContent="@xml/backup_rules"
       android:dataExtractionRules="@xml/extraction_rules" android:fullBackupOnly="true"
       android:backupAgent=".Agent">
-    <meta-data android:name="com.google.android.geo.API_KEY" android:value="AIzaSyA1234567890abcdefghijklmnopqrstuv"/>
-    <meta-data android:name="com.example.maps.app_id" android:value="AIzaSyA1234567890abcdefghijklmnopqrstuv"/>
+    <meta-data android:name="com.google.android.geo.API_KEY" android:value="` + fakeGoogleAPIKey + `"/>
+    <meta-data android:name="com.example.maps.app_id" android:value="` + fakeGoogleAPIKey + `"/>
     <meta-data android:name="com.example.API_BASE_URL" android:value="https://api.example.com/v1"/>
     <meta-data android:name="com.example.debug_menu" android:value="true"/>
     <meta-data android:name="com.example.theme" android:value="dark"/>
@@ -208,7 +208,7 @@ func TestStaticFactsPlainManifest(t *testing.T) {
 		t.Errorf("data extraction rules = %+v", rules)
 	}
 
-	sum := sha256.Sum256([]byte("AIzaSyA1234567890abcdefghijklmnopqrstuv"))
+	sum := sha256.Sum256([]byte(fakeGoogleAPIKey))
 	digest := hex.EncodeToString(sum[:])
 	wantMeta := []MetaData{
 		{Name: "com.example.API_BASE_URL", Value: "https://api.example.com/v1"},
@@ -224,7 +224,7 @@ func TestStaticFactsPlainManifest(t *testing.T) {
 	if err != nil {
 		t.Fatalf("json.Marshal: %v", err)
 	}
-	if strings.Contains(string(encoded), "AIzaSyA1234567890abcdefghijklmnopqrstuv") {
+	if strings.Contains(string(encoded), fakeGoogleAPIKey) {
 		t.Error("a credential in meta-data reached the document in clear")
 	}
 	if strings.Contains(string(encoded), "com.example.theme") {

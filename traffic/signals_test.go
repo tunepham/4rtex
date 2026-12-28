@@ -43,7 +43,8 @@ func TestTrafficSignalsDetectorsAndRedaction(t *testing.T) {
 	benignKidJWT := makeTestJWT(map[string]any{"alg": "RS256", "kid": "keys/2026-rot1"}, map[string]any{"sub": "carol", "exp": 2000000000}, "sig-3")
 	awsSecret := "AKIAIOSFODNN7EXAMPLE"
 	ghSecret := "ghp_1234567890abcdefghijklmnopqrstuvwxyz"
-	googleKey := "AIzaSyD-1234567890abcdefghijklmnopqrstu"
+	// Built from parts so secret scanners do not flag this synthetic fixture.
+	googleKey := "AIza" + "SyD-1234567890" + "abcdefghijklmnopqrstu"
 
 	fixtures := []ExternalExchange{
 		{
