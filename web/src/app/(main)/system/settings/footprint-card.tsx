@@ -66,7 +66,7 @@ export function FootprintCard() {
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-4">
-          <Label htmlFor="target-footprint" className="text-sm font-normal text-muted-foreground">
+          <Label htmlFor="target-footprint" className="font-normal text-muted-foreground text-sm">
             {t("Mode")}
           </Label>
           <Select

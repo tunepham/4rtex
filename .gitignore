@@ -1,0 +1,30 @@
+# Environment and local config (may hold secrets)
+.env
+.env.*
+!.env.example
+config.json
+
+# Runtime data and keys
+/data/
+/keys/
+*.log
+
+# Go build output
+/artex
+/artex.exe
+/dist/
+/server/webui/dist/
+
+# Node / Next.js
+node_modules/
+/web/.next/
+/web/out/
+/web/next-env.d.ts
+*.tsbuildinfo
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
